@@ -8,7 +8,7 @@
 
 - id: david-de-cremer
   name: David De Cremer
-  role: Professor
+  role: Visiting professor
 
 - id: jasper-van-assche
   name: Jasper Van Assche
@@ -36,3 +36,25 @@
   name: Tassilo Tissot
   role: PhD student
   now: Postdoctoral researcher, Hong Kong
+
+- id: kristof-dhont
+  name: Kristof Dhont
+  role: Postdoctoral researcher
+  now: School of Psychology, University of Kent
+  link: https://www.kent.ac.uk/school-of-psychology/postgraduate-applicants/220/dhont-kristof
+
+- id: anne-joosten
+  name: Anne Joosten
+  role: Postdoctoral researcher
+
+- id: emma-onraet
+  name: Emma Onraet
+  role: Postdoctoral researcher
+
+- id: sven-pattyn
+  name: Sven Pattyn
+  role: Postdoctoral researcher
+
+- id: ilse-cornelis
+  name: Ilse Cornelis
+  role: Postdoctoral researcher
