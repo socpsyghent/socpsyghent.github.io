@@ -3,6 +3,7 @@ name: Hilde Depauw
 role: postdoc
 position: BOF Junior Postdoctoral Researcher
 order: 12
+photo: hilde-depauw.jpg
 orcid: 0000-0003-2541-2039
 biblio: "802003155566"
 profile: https://research.ugent.be/web/person/hilde-depauw-0/en
