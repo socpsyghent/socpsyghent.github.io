@@ -213,3 +213,14 @@ address { font-style: normal; font-size: 1.25rem; line-height: 1.5; }
 .draft-banner strong { color: var(--mark); font-weight: 600; }
 .draft-banner a { color: var(--paper); text-decoration: underline; text-underline-offset: 2px; }
 .draft-banner a:hover { color: var(--mark); }
+
+/* Teaching */
+.course-group + .course-group { margin-top: 3rem; }
+.course-list { list-style: none; padding: 0; margin: 0; }
+.course-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--hair); }
+.course-title { font-family: var(--display); font-size: 1.6rem; line-height: 1.15; }
+.course-title a { text-decoration: none; }
+.course-title a:hover { color: var(--accent); }
+.course-meta { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.98rem; }
+.course-list .label { align-self: center; white-space: nowrap; }
+@media (max-width: 640px) { .course-list li { grid-template-columns: 1fr; } }

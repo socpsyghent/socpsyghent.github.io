@@ -1,0 +1,63 @@
+# Courses taught by the lab. One entry per course; `id` is the UGent course code.
+#   group:     heading the course is listed under
+#   title:     course name (as in the studiefiche)
+#   credits:   ECTS credits
+#   semester:  1 or 2
+#   programme: programme(s) the course belongs to
+# Courses are shown by semester, then name. The link to the studiefiche is built from the code and always opens the current academic year.
+
+- id: H002115
+  group: Introductory courses
+  title: Sociale psychologie
+  credits: 4
+  semester: 1
+  programme: Bachelor of Science in Psychology
+
+- id: B001313
+  group: Introductory courses
+  title: Sociale psychologie
+  credits: 3
+  semester: 2
+  programme: Bachelor of Laws
+
+- id: B001643
+  group: Introductory courses
+  title: Sociale psychologie
+  credits: 4
+  semester: 2
+  programme: Bachelor of Science in Criminology
+
+- id: D002830
+  group: Introductory courses
+  title: Sociale psychologie
+  credits: 4
+  semester: 2
+  programme: Faculty of Medicine and Health Sciences
+
+- id: K001067
+  group: Introductory courses
+  title: Sociale psychologie
+  credits: 5
+  semester: 2
+  programme: Bachelor of Science in Political Science, and Sociology
+
+- id: H002667
+  group: Advanced and experimental courses
+  title: Sociale cognitie en groepsprocessen
+  credits: 4
+  semester: 2
+  programme: Bachelor of Science in Psychology (follow-up course)
+
+- id: H002367
+  group: Advanced and experimental courses
+  title: Vraagstukken in sociale psychologie
+  credits: 6
+  semester: 1
+  programme: Bachelor of Science in Sociology; Master of Science in Theoretical and Experimental Psychology
+
+- id: H000733
+  group: Advanced and experimental courses
+  title: Oefeningen experimentele sociale psychologie
+  credits: 6
+  semester: 2
+  programme: Bachelor of Science in Sociology; Master of Science in Theoretical and Experimental Psychology

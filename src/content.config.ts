@@ -43,4 +43,15 @@ const alumni = defineCollection({
   }),
 });
 
-export const collections = { people, themes, alumni };
+const teaching = defineCollection({
+  loader: file('./src/data/teaching.yaml'),
+  schema: z.object({
+    group: z.string(),
+    title: z.string(),
+    credits: z.number().optional(),
+    semester: z.number().optional(),
+    programme: z.string().optional(),
+  }),
+});
+
+export const collections = { people, themes, alumni, teaching };

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+// Within each group: by semester, then course name, then programme.
+const courses = (await getCollection('teaching')).sort((a, b) =>
+  (a.data.semester ?? 9) - (b.data.semester ?? 9) ||
+  a.data.title.localeCompare(b.data.title) ||
+  (a.data.programme ?? '').localeCompare(b.data.programme ?? ''));
+const groups = [...new Set(courses.map((c) => c.data.group))];
+const fiche = (code: string) => `https://studiekiezer.ugent.be/studiefiche/nl/${code}`;
+---
+<Base title="Teaching" description="Social psychology courses taught by the lab at Ghent University.">
+  <section class="page-head container">
+    <span class="label label--accent">Teaching</span>
+    <h1>Courses</h1>
+    <p class="lead">We teach social psychology to students across Ghent University, from psychology and sociology to law, criminology, political science and medicine. Each course links to its official course description (studiefiche, in Dutch).</p>
+  </section>
+  <section class="section container">
+    {groups.map((g) => (
+      <div class="course-group">
+        <div class="section-head"><h2>{g}</h2></div>
+        <ul class="course-list">
+          {courses.filter((c) => c.data.group === g).map((c) => (
+            <li>
+              <span class="course-title"><a href={fiche(c.id)}>{c.data.title}</a></span>
+              <span class="label">{c.id}</span>
+              <span class="course-meta">
+                {[c.data.programme, c.data.credits && `${c.data.credits} credits`, c.data.semester && `Semester ${c.data.semester}`].filter(Boolean).join(' · ')}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>

@@ -11,6 +11,7 @@ Content lives in plain text files that you can edit directly on GitHub (open the
 | A person's profile | `src/content/people/<name>.md` |
 | Research themes | `src/content/themes/<theme>.md` |
 | Alumni | `src/data/alumni.yaml` |
+| Courses (Teaching page) | `src/data/teaching.yaml` |
 | Group name, address, contact email, menu | `src/lib/site.ts` |
 | Profile photos | `public/images/people/` |
 
