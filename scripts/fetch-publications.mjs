@@ -15,8 +15,8 @@ const OUT = path.join(ROOT, 'src/data/publications.json');
 
 // Which Biblio record types to show on the site.
 const KEEP_TYPES = new Set(['journalArticle', 'book', 'bookChapter', 'bookEditor', 'dissertation']);
-// Only show publications from this year onward.
-const MIN_YEAR = 2010;
+// Oldest year to include. 0 = everything in Biblio (back to the 1990s).
+const MIN_YEAR = 0;
 
 function frontmatterField(text, field) {
   const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);

@@ -8,6 +8,18 @@ const courses = (await getCollection('teaching')).sort((a, b) =>
   a.data.title.localeCompare(b.data.title) ||
   (a.data.programme ?? '').localeCompare(b.data.programme ?? ''));
 const groups = [...new Set(courses.map((c) => c.data.group))];
+import { url } from '../lib/site';
+
+// The lab's textbook, shown above the course list.
+const book = {
+  title: 'Sociale psychologie',
+  authors: 'Alain Van Hiel and Arne Roets',
+  edition: 'Fourth edition',
+  publisher: 'Academia Press',
+  year: 2026,
+  cover: 'images/teaching/sociale-psychologie.jpg',
+  link: 'https://www.lannoo.com/nl-be/persoonlijke-ontwikkeling-psychologie/sociale-psychologie-2026-9789020988284',
+};
 const fiche = (code: string) => `https://studiekiezer.ugent.be/studiefiche/nl/${code}`;
 ---
 <Base title="Teaching" description="Social psychology courses taught by the lab at Ghent University.">
@@ -17,6 +29,16 @@ const fiche = (code: string) => `https://studiekiezer.ugent.be/studiefiche/nl/${
     <p class="lead">We teach social psychology to students across Ghent University, from psychology and sociology to law, criminology, political science and medicine. Each course links to its official course description (studiefiche, in Dutch).</p>
   </section>
   <section class="section container">
+    <div class="book">
+      <a class="book-cover" href={book.link}><img src={url(book.cover)} alt={`Cover of ${book.title}`} loading="lazy" /></a>
+      <div>
+        <p class="label">Textbook</p>
+        <h2 class="book-title"><a href={book.link}><em>{book.title}</em></a></h2>
+        <p class="book-meta">{book.authors} · {book.edition} · {book.publisher}, {book.year}</p>
+        <p>The handbook used in our introductory social psychology courses.</p>
+        <p><a href={book.link}>View at Academia Press →</a></p>
+      </div>
+    </div>
     {groups.map((g) => (
       <div class="course-group">
         <div class="section-head"><h2>{g}</h2></div>
