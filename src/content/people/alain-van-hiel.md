@@ -3,6 +3,7 @@ name: Alain Van Hiel
 role: faculty
 position: Senior Full Professor
 order: 1
+photo: alain-van-hiel.jpg
 orcid: 0000-0003-2286-737X
 biblio: "801001020173"
 profile: https://research.ugent.be/web/person/alain-van-hiel-0/en

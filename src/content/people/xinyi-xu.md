@@ -3,6 +3,7 @@ name: Xinyi Xu
 role: phd
 position: PhD Student (FWO Fellow)
 order: 22
+photo: xinyi-xu.jpg
 orcid: 0009-0002-8579-039X
 biblio: "802004163255"
 profile: https://research.ugent.be/web/person/xinyi-xu-0/en

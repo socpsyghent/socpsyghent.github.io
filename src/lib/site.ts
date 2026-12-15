@@ -7,7 +7,7 @@ export const SITE = {
   faculty: 'Faculty of Psychology and Educational Sciences',
   address: ['Henri Dunantlaan 2', '9000 Ghent', 'Belgium'],
   email: '', // general contact address, e.g. 'socpsy@ugent.be' (leave empty to hide)
-  tagline: 'How people judge, trust and treat one another: social psychology research at Ghent University.',
+  tagline: 'How people judge, trust, treat and influence one another: social psychology research at Ghent University.',
   // While true, every page shows a "mockup" banner, contact goes to the official page,
   // and search engines are asked not to index the site. Set to false once faculty signs off.
   draft: true,

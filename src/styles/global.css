@@ -232,3 +232,18 @@ address { font-style: normal; font-size: 1.25rem; line-height: 1.5; }
 .book-title a:hover { color: var(--accent); }
 .book-meta { color: var(--ink-soft); margin-top: 0; }
 @media (max-width: 640px) { .book { grid-template-columns: 120px 1fr; gap: 1.25rem; } }
+
+/* Home-page visual: generated artwork with arrows to cycle through alternatives */
+.hero--visual .hero-top { display: grid; grid-template-columns: 1fr clamp(220px, 26vw, 360px); gap: 2rem; align-items: center; margin-bottom: 1.25rem; }
+.hero--visual { padding-block: 1.5rem; }
+.hero--visual .hero-top h1 { margin-bottom: 0; }
+.hero-art { margin: 0; }
+.hero-visual svg { width: 100%; height: auto; display: block; }
+.hero-visual[hidden] { display: none; }
+.hero-art-nav { display: flex; justify-content: center; align-items: center; gap: 0.9rem; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+.hero-art-nav button { background: none; border: 1px solid var(--hair); color: var(--ink); width: 2rem; height: 2rem; border-radius: 50%; font: inherit; font-size: 0.95rem; cursor: pointer; line-height: 1; }
+.hero-art-nav button:hover, .hero-art-nav button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+@media (max-width: 900px) {
+  .hero--visual .hero-top { grid-template-columns: 1fr; }
+  .hero-art { width: min(64vw, 260px); margin: 0.5rem auto 0; }
+}

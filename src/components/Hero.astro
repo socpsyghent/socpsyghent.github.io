@@ -1,0 +1,54 @@
+---
+import HeroVisual from './HeroVisual.astro';
+type Visual = 'constellation' | 'circles' | 'ripples' | 'field';
+// The first visual is shown by default; arrows let visitors cycle through the rest.
+interface Props { visuals?: Visual[] }
+const { visuals = [] } = Astro.props;
+const visual = visuals.length > 0;
+---
+<section class={`hero container${visual ? ' hero--visual' : ''}`}>
+<div class="hero-top">
+    <h1>How people <em>judge</em>, <em>trust</em>, <em>treat</em> and <mark>influence one another</mark>.</h1>
+    {visual && (
+      <figure class="hero-art" data-carousel>
+        {visuals.map((v, i) => <HeroVisual variant={v} hidden={i > 0} />)}
+        {visuals.length > 1 && (
+          <figcaption class="hero-art-nav">
+            <button type="button" data-step="-1" aria-label="Previous image">←</button>
+            <span data-count>1 / {visuals.length}</span>
+            <button type="button" data-step="1" aria-label="Next image">→</button>
+          </figcaption>
+        )}
+      </figure>
+    )}
+  </div>
+  <div class="hero-cols">
+    <p class="lead">
+      We are the Social Psychology lab at Ghent University. We study prejudice, ideology,
+      democracy, justice and morality. We treat social behaviour as the product of both
+      context and the individual.
+    </p>
+    <p class="muted">
+      Our work combines theory with societal relevance, and it is pluralistic in method:
+      experiments, vignette studies, large-scale and longitudinal surveys, interviews and
+      physiological measures, often in collaboration with political scientists, sociologists
+      and clinical psychologists.
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.hero-visual')];
+    const count = root.querySelector('[data-count]');
+    let i = 0;
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        slides[i].hidden = true;
+        i = (i + Number(b.dataset.step) + slides.length) % slides.length;
+        slides[i].hidden = false;
+        if (count) count.textContent = `${i + 1} / ${slides.length}`;
+      }),
+    );
+  });
+</script>

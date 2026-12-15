@@ -1,21 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 ---
 <Base>
-  <section class="hero container">
-    <h1>How people <em>judge</em>, <em>trust</em> and <mark>treat one another</mark>.</h1>
-    <div class="hero-cols">
-      <p class="lead">
-        We are the Social Psychology lab at Ghent University. We study prejudice, ideology,
-        democracy, justice and morality. We treat social behaviour as the product of both
-        context and the individual.
-      </p>
-      <p class="muted">
-        Our work combines theory with societal relevance, and it is pluralistic in method:
-        experiments, vignette studies, large-scale and longitudinal surveys, interviews and
-        physiological measures, often in collaboration with political scientists, sociologists
-        and clinical psychologists.
-      </p>
-    </div>
-  </section>
+  <Hero visuals={['field', 'constellation', 'ripples', 'circles']} />
 </Base>
