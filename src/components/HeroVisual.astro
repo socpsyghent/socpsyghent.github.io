@@ -1,7 +1,8 @@
 ---
 // Trial visuals for the home page. Each variant is a generated SVG in the site's palette.
 // Deterministic (seeded), so the picture is the same on every build.
-interface Props { variant: 'constellation' | 'circles' | 'ripples' | 'field'; hidden?: boolean }
+export type Visual = 'constellation' | 'circles' | 'ripples' | 'field' | 'halftone' | 'contours' | 'bauhaus' | 'words';
+interface Props { variant: Visual; hidden?: boolean }
 const { variant, hidden = false } = Astro.props;
 
 const INK = '#1c1b19', ACCENT = '#a3341f', MARK = '#f1d68a', HAIR = '#cfc6b4', PAPER = '#f6f2ea';
@@ -91,6 +92,87 @@ if (variant === 'field') {
     body += `<line x1="${f(x - Math.cos(a) * L)}" y1="${f(y - Math.sin(a) * L)}" x2="${f(x + Math.cos(a) * L)}" y2="${f(y + Math.sin(a) * L)}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`;
   }
   body += `<circle cx="${sx}" cy="${sy}" r="22" fill="${MARK}" style="mix-blend-mode:multiply"/><circle cx="${sx}" cy="${sy}" r="5" fill="${ACCENT}"/>`;
+}
+if (variant === 'halftone') {
+  // Print-style halftone: two figures meet; dot size follows their presence, colour shows whose influence dominates.
+  const g = (x: number, y: number, cx: number, cy: number, s: number) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * s * s));
+  const step = 15;
+  body += `<circle cx="300" cy="300" r="250" fill="${MARK}" fill-opacity="0.45"/>`;
+  for (let y = step / 2; y < S; y += step) for (let x = step / 2; x < S; x += step) {
+    const row = Math.round(y / step) % 2 ? step / 2 : 0; // offset rows for a classic screen
+    const px = x + row;
+    if (Math.hypot(px - 300, y - 300) > 285) continue;
+    const a = g(px, y, 215, 270, 115), b = g(px, y, 395, 335, 95);
+    const v = Math.min(1, a + b);
+    const rad = 0.6 + v * 6.6;
+    body += `<circle cx="${f(px)}" cy="${f(y)}" r="${f(rad)}" fill="${b > a ? ACCENT : INK}"/>`;
+  }
+}
+
+if (variant === 'contours') {
+  // A topographic map of opinion: hills are groups; contour lines trace equal "attitude height".
+  const hills = [
+    { x: 200, y: 220, h: 1.0, s: 80 },
+    { x: 410, y: 370, h: 0.85, s: 72 },
+    { x: 330, y: 150, h: 0.45, s: 70 },
+    { x: 180, y: 420, h: 0.35, s: 60 },
+  ];
+  const fld = (x: number, y: number) =>
+    hills.reduce((sum, k) => sum + k.h * Math.exp(-((x - k.x) ** 2 + (y - k.y) ** 2) / (2 * k.s * k.s)), 0) +
+    0.04 * Math.sin(x / 37) * Math.cos(y / 29);
+  const N = 120, st = S / N;
+  const val: number[][] = [];
+  for (let j = 0; j <= N; j++) { val[j] = []; for (let i = 0; i <= N; i++) val[j][i] = fld(i * st, j * st); }
+  const lerp = (a: number, b: number, l: number) => (l - a) / (b - a);
+  for (let k = 1; k <= 16; k++) {
+    const lvl = k * 0.065;
+    const accent = k === 8;
+    let d = '';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const v0 = val[j][i], v1 = val[j][i + 1], v2 = val[j + 1][i + 1], v3 = val[j + 1][i];
+      const x = i * st, y = j * st;
+      const pts: [number, number][] = [];
+      if ((v0 < lvl) !== (v1 < lvl)) pts.push([x + st * lerp(v0, v1, lvl), y]);
+      if ((v1 < lvl) !== (v2 < lvl)) pts.push([x + st, y + st * lerp(v1, v2, lvl)]);
+      if ((v3 < lvl) !== (v2 < lvl)) pts.push([x + st * lerp(v3, v2, lvl), y + st]);
+      if ((v0 < lvl) !== (v3 < lvl)) pts.push([x, y + st * lerp(v0, v3, lvl)]);
+      for (let q = 0; q + 1 < pts.length; q += 2) d += `M${f(pts[q][0])} ${f(pts[q][1])}L${f(pts[q + 1][0])} ${f(pts[q + 1][1])}`;
+    }
+    body += `<path d="${d}" fill="none" stroke="${accent ? ACCENT : INK}" stroke-width="${accent ? 2.2 : 0.9}" stroke-linecap="round"/>`;
+  }
+  body += `<circle cx="200" cy="220" r="4" fill="${INK}"/><circle cx="410" cy="370" r="4" fill="${ACCENT}"/>`;
+}
+
+if (variant === 'bauhaus') {
+  // A constructivist poster: bold shapes in tension, a row of small figures, one figure out of line.
+  body += `<rect x="40" y="40" width="520" height="520" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
+  body += `<path d="M40 560 A260 260 0 0 1 560 560 Z" fill="${MARK}"/>`;
+  body += `<circle cx="410" cy="190" r="110" fill="${ACCENT}"/>`;
+  body += `<rect x="96" y="96" width="44" height="300" fill="${INK}"/>`;
+  body += `<line x1="40" y1="470" x2="560" y2="250" stroke="${INK}" stroke-width="3"/>`;
+  body += `<path d="M300 300 L560 300 L560 40 A260 260 0 0 0 300 300 Z" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
+  for (let k = 0; k < 9; k++) {
+    const x = 175 + k * 34, y = 505, out = k === 6;
+    body += `<circle cx="${x}" cy="${out ? y - 40 : y}" r="11" fill="${out ? ACCENT : INK}"/>`;
+  }
+}
+
+if (variant === 'words') {
+  // Typographic field: everyone is "them" until they become "us".
+  const cx = 290, cy = 300;
+  const cols = 9, rows = 19, dx = 62, dy = 30;
+  body += `<g font-family="IBM Plex Mono, monospace" font-size="17" text-anchor="middle">`;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const x = 52 + i * dx + (j % 2 ? dx / 2 : 0), y = 30 + j * dy;
+    if (x > S - 20) continue;
+    const d = Math.hypot(x - cx, (y - cy) * 1.1);
+    if (d > 290) continue;
+    const inner = d < 120, edge = d >= 120 && d < 160;
+    const word = inner ? 'us' : edge ? 'we' : 'them';
+    const fill = inner ? ACCENT : edge ? INK : '#a39a88';
+    body += `<text x="${f(x)}" y="${f(y)}" fill="${fill}"${inner ? ' font-weight="600"' : ''}>${word}</text>`;
+  }
+  body += `</g>`;
 }
 void PAPER;
 ---

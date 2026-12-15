@@ -1,6 +1,5 @@
 ---
-import HeroVisual from './HeroVisual.astro';
-type Visual = 'constellation' | 'circles' | 'ripples' | 'field';
+import HeroVisual, { type Visual } from './HeroVisual.astro';
 // The first visual is shown by default; arrows let visitors cycle through the rest.
 interface Props { visuals?: Visual[] }
 const { visuals = [] } = Astro.props;
