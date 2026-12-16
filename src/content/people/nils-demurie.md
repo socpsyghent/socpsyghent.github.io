@@ -3,6 +3,7 @@ name: Nils Demurie
 role: phd
 position: PhD Student
 order: 20
+photo: nils-demurie.jpg
 orcid: 0000-0002-4282-4062
 profile: https://research.ugent.be/web/person/nils-demurie-1/en
 interests: [Moral disengagement, Pro-environmental behaviour]
