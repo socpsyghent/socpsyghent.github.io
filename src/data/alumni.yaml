@@ -50,6 +50,7 @@
 - id: emma-onraet
   name: Emma Onraet
   role: PhD student / Postdoctoral researcher
+  now: Arteveldehogeschool, Ghent
 
 - id: sven-pattyn
   name: Sven Pattyn
@@ -58,3 +59,17 @@
 - id: ilse-cornelis
   name: Ilse Cornelis
   role: PhD student / Postdoctoral researcher
+  now: Researcher, Centre for Budget Advice and Research (CEBUD), Thomas More
+  link: https://thomasmore.be/en/exp-bfw/expert/ilse-cornelis-onderzoeker
+
+- id: lieven-brebels
+  name: Lieven Brebels
+  role: Postdoctoral researcher
+  now: Associate Professor, KU Leuven
+  link: https://www.kuleuven.be/wieiswie/nl/person/00074651
+
+- id: chris-reinders-folmer
+  name: Chris Reinders Folmer
+  role: Postdoctoral researcher
+  now: Assistant Professor, University of Amsterdam
+  link: https://www.uva.nl/en/profile/c.p.reindersfolmer
