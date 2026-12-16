@@ -60,11 +60,11 @@ npm run build      # build the static site into dist/
 
 ## Deployment
 
-The site is published as a **mockup** at `https://socpsyghent.github.io/website/`. While `draft: true` is set in `src/lib/site.ts`, every page shows a "work in progress" banner that sends visitors to the [official UGent page](https://www.ugent.be/pp/vopspsy/nl/onderzoek/onderzoeksgroepen/socpsy.htm), and search engines are asked not to index it. Set `draft: false` once faculty signs off.
+The site is published as a **mockup** at `https://socpsyghent.github.io/`. While `draft: true` is set in `src/lib/site.ts`, every page shows a "work in progress" banner that sends visitors to the [official UGent page](https://www.ugent.be/pp/vopspsy/nl/onderzoek/onderzoeksgroepen/socpsy.htm), and search engines are asked not to index it. Set `draft: false` once faculty signs off.
 
 The workflow `.github/workflows/deploy.yml` checks that the site builds on every push and refreshes publications weekly. It does **not** publish on its own. To publish the current version of `main`:
 
 1. Make sure **Settings → Pages → Source** is set to **GitHub Actions**.
 2. Open **Actions → Build site → Run workflow**, tick **publish**, and run it.
 
-For a custom domain, add it under Settings → Pages. The workflow picks up the correct base URL automatically.
+The address comes from the repository name (`socpsyghent.github.io`). For a custom domain, add it under Settings → Pages. The workflow picks up the correct base URL automatically.
