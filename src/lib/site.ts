@@ -8,9 +8,10 @@ export const SITE = {
   address: ['Henri Dunantlaan 2', '9000 Ghent', 'Belgium'],
   email: '', // general contact address, e.g. 'socpsy@ugent.be' (leave empty to hide)
   tagline: 'How people judge, trust, treat and influence one another: social psychology research at Ghent University.',
-  // While true, every page shows a "mockup" banner, contact goes to the official page,
-  // and search engines are asked not to index the site. Set to false once faculty signs off.
-  draft: true,
+  // While true, every page shows a "mockup" banner and contact points to the official page.
+  draft: false,
+  // While true, search engines (Google etc.) are asked not to list the site.
+  hideFromSearch: false,
   officialPage: 'https://www.ugent.be/pp/vopspsy/nl/onderzoek/onderzoeksgroepen/socpsy.htm',
 };
 
