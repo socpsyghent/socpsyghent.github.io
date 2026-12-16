@@ -60,9 +60,9 @@ npm run build      # build the static site into dist/
 
 ## Deployment
 
-The site is published at `https://socpsyghent.github.io/`. Two switches in `src/lib/site.ts` control its status: `draft: true` shows a "work in progress" banner that sends visitors to the [official UGent page](https://www.ugent.be/pp/vopspsy/nl/onderzoek/onderzoeksgroepen/socpsy.htm), and `hideFromSearch: true` asks search engines not to list the site. Set `hideFromSearch: false` once faculty signs off.
+The site is published at `https://socpsyghent.github.io/`. Two switches in `src/lib/site.ts` control its status: `draft: true` shows a "work in progress" banner that sends visitors to the [official UGent page](https://www.ugent.be/pp/vopspsy/nl/onderzoek/onderzoeksgroepen/socpsy.htm), and `hideFromSearch: true` asks search engines not to list the site. Both are currently off.
 
-The workflow `.github/workflows/deploy.yml` checks that the site builds on every push and refreshes publications weekly. It does **not** publish on its own. To publish the current version of `main`:
+The workflow `.github/workflows/deploy.yml` checks that the site builds on every push and refreshes publications weekly. It **publishes automatically on the 1st of every month** (the latest publications plus whatever is on `main`), so only push changes that are ready. To publish sooner:
 
 1. Make sure **Settings → Pages → Source** is set to **GitHub Actions**.
 2. Open **Actions → Build site → Run workflow**, tick **publish**, and run it.
