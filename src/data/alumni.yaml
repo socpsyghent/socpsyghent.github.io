@@ -9,6 +9,8 @@
 - id: david-de-cremer
   name: David De Cremer
   role: Visiting professor
+  now: Professor of Management and Organizational Development, Northeastern University, Boston
+  link: https://damore-mckim.northeastern.edu/people/david-de-cremer/
 
 - id: jasper-van-assche
   name: Jasper Van Assche
@@ -46,6 +48,7 @@
 - id: anne-joosten
   name: Anne Joosten
   role: PhD student / Postdoctoral researcher
+  now: BI and Analytics Specialist, GGZ Oost Brabant
 
 - id: emma-onraet
   name: Emma Onraet
