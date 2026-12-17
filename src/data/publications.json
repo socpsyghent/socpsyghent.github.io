@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "publications": [
   {
    "id": "01M87EB0A6WBDJS1DG8E0E76TT",
@@ -41,6 +41,63 @@
    "url": "https://biblio.ugent.be/publication/01M87EB0A6WBDJS1DG8E0E76TT",
    "members": [
     "alain-van-hiel",
+    "kim-dierckx"
+   ]
+  },
+  {
+   "id": "01KZBEWXQ93JAJN8ECR8Q7M60C",
+   "year": 2027,
+   "type": "journalArticle",
+   "title": "The Multilevel Effects of Political Orientation and Political Climate on Substance Use Among Adolescents",
+   "authors": [
+    {
+     "name": "Alain Van Hiel",
+     "member": "alain-van-hiel"
+    },
+    {
+     "name": "Kim Dierckx",
+     "member": "kim-dierckx"
+    },
+    {
+     "name": "Dries Bostyn",
+     "member": "dries-bostyn"
+    },
+    {
+     "name": "Tessa Haesevoets"
+    },
+    {
+     "name": "James Johnson"
+    },
+    {
+     "name": "Katho Jacobs"
+    },
+    {
+     "name": "Bram Constandt"
+    },
+    {
+     "name": "Guido Van Hal"
+    }
+   ],
+   "venue": "SUBSTANCE USE & MISUSE",
+   "volume": "62",
+   "issue": "2",
+   "pages": "475–479",
+   "doi": "10.1080/10826084.2026.2709656",
+   "status": "published",
+   "keywords": [
+    "Alcohol",
+    "Cannabis",
+    "Cigarettes",
+    "E-cigarettes",
+    "Political climate",
+    "Political orientation",
+    "Schools",
+    "Vaping"
+   ],
+   "url": "https://biblio.ugent.be/publication/01KZBEWXQ93JAJN8ECR8Q7M60C",
+   "members": [
+    "alain-van-hiel",
+    "dries-bostyn",
     "kim-dierckx"
    ]
   },
@@ -744,61 +801,6 @@
    "members": [
     "arne-roets",
     "marie-celine-gouwy"
-   ]
-  },
-  {
-   "id": "01KZBEWXQ93JAJN8ECR8Q7M60C",
-   "year": 2026,
-   "type": "journalArticle",
-   "title": "The Multilevel Effects of Political Orientation and Political Climate on Substance Use Among Adolescents",
-   "authors": [
-    {
-     "name": "Alain Van Hiel",
-     "member": "alain-van-hiel"
-    },
-    {
-     "name": "Kim Dierckx",
-     "member": "kim-dierckx"
-    },
-    {
-     "name": "Dries Bostyn",
-     "member": "dries-bostyn"
-    },
-    {
-     "name": "Tessa Haesevoets"
-    },
-    {
-     "name": "James Johnson"
-    },
-    {
-     "name": "Katho Jacobs"
-    },
-    {
-     "name": "Bram Constandt"
-    },
-    {
-     "name": "Guido Van Hal"
-    }
-   ],
-   "venue": "SUBSTANCE USE & MISUSE",
-   "pages": "1–5",
-   "doi": "10.1080/10826084.2026.2709656",
-   "status": "inpress",
-   "keywords": [
-    "Alcohol",
-    "Cannabis",
-    "Cigarettes",
-    "E-cigarettes",
-    "Political climate",
-    "Political orientation",
-    "Schools",
-    "Vaping"
-   ],
-   "url": "https://biblio.ugent.be/publication/01KZBEWXQ93JAJN8ECR8Q7M60C",
-   "members": [
-    "alain-van-hiel",
-    "dries-bostyn",
-    "kim-dierckx"
    ]
   },
   {
