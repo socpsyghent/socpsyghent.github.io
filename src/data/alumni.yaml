@@ -76,3 +76,31 @@
   role: Postdoctoral researcher
   now: Assistant Professor, University of Amsterdam
   link: https://www.uva.nl/en/profile/c.p.reindersfolmer
+
+- id: ivan-mervielde
+  name: Ivan Mervielde
+  role: Emeritus professor
+
+- id: bo-bogaert
+  name: Bo Bogaert
+  role: Scientific staff
+
+- id: arianne-colemon
+  name: Arianne Colémon
+  role: Scientific staff
+
+- id: lisa-lerner
+  name: Lisa Lerner
+  role: Scientific staff
+
+- id: laura-de-souter
+  name: Laura De Souter
+  role: Scientific staff
+
+- id: jonas-stadeus
+  name: Jonas Stadeus
+  role: Scientific staff
+
+- id: fien-geenen
+  name: Fien Geenen
+  role: Scientific staff

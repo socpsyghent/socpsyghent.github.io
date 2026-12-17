@@ -2,9 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// Sort by surname, keeping Dutch prefixes ("Van", "De") as part of the surname.
+// Former professors first, then everyone else; each group sorted by surname
+// (Dutch prefixes such as "Van" and "De" count as part of the surname).
 const surname = (n: string) => n.split(' ').slice(1).join(' ').toLowerCase();
-const alumni = (await getCollection('alumni')).sort((a, b) => surname(a.data.name).localeCompare(surname(b.data.name)));
+const isProf = (role = '') => /professor/i.test(role) ? 0 : 1;
+const alumni = (await getCollection('alumni')).sort((a, b) =>
+  isProf(a.data.role) - isProf(b.data.role) || surname(a.data.name).localeCompare(surname(b.data.name)));
 ---
 <Base title="Alumni" description="Former members of the Social Psychology lab at Ghent University.">
   <section class="page-head container">
